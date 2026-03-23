@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ─────────────────────────────────────────────── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background-color: #FAF7F2;
+  color: #6B4A3A;
+  font-family: 'Jost', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── 1. Clip-path Curtain Reveal ───────────────────────── */
+.reveal-clip {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-clip.in-view {
+  clip-path: inset(0 0 0% 0);
+}
+
+/* Reveal from left (category tiles) */
+.reveal-clip-left {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-clip-left.in-view {
+  clip-path: inset(0 0% 0 0);
+}
+
+/* ── 2. Staggered Cards ────────────────────────────────── */
+.stagger-item {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition-delay: var(--delay, 0ms);
+}
+.stagger-container.in-view .stagger-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── 3. Marquee Ticker ─────────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ── 4. Parallax Background ────────────────────────────── */
+.parallax-bg {
+  will-change: transform;
+  transform: translateY(var(--parallax-y, 0px));
+}
+
+/* ── 5. Product Card Hover ─────────────────────────────── */
+.card-img {
+  transition: transform 400ms ease;
+}
+.product-card:hover .card-img {
+  transform: scale(1.05);
+}
+
+/* ── 6. Color Swatch Gradient Morph ────────────────────── */
+.swatch-bg {
+  transition: background 350ms ease;
+}
+
+/* ── Quick-Add slide-up ────────────────────────────────── */
+.quick-add {
+  transform: translateY(100%);
+  transition: transform 320ms ease;
+}
+.product-card:hover .quick-add {
+  transform: translateY(0);
+}
+
+/* ── Category tile overlay ─────────────────────────────── */
+.category-overlay {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.category-tile:hover .category-overlay {
+  clip-path: inset(0 0 0% 0);
+}
+
+/* ── Fade Up ───────────────────────────────────────────── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition-delay: var(--delay, 0ms);
+}
+.fade-up.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Petal float decorations ───────────────────────────── */
+@keyframes petalFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33%       { transform: translateY(-20px) rotate(8deg); }
+  66%       { transform: translateY(-10px) rotate(-5deg); }
+}
+.petal-float      { animation: petalFloat 7s ease-in-out infinite; }
+.petal-float-slow { animation: petalFloat 10s ease-in-out infinite reverse; }
+
+/* ── Gold/Rose rule ────────────────────────────────────── */
+.rose-rule {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(184,116,90,0.5), transparent);
+}
+
+/* ── Form inputs ───────────────────────────────────────── */
+.flora-input {
+  background: transparent;
+  border: 1px solid rgba(212,168,150,0.5);
+  color: #6B4A3A;
+  padding: 0.85rem 1.2rem;
+  font-family: 'Jost', system-ui, sans-serif;
+  font-size: 0.875rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+.flora-input::placeholder { color: #A09890; }
+.flora-input:focus        { border-color: #B8745A; }
+
+/* ── Hide scrollbar (lookbook) ─────────────────────────── */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ── Lookbook panel caption fade ───────────────────────── */
+.lookbook-caption {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.lookbook-panel:hover .lookbook-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
